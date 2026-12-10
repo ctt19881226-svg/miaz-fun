@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import "./quest.css";
 
 type Question = { prompt: string; options: [string,string,string]; answer: number; why: string };
@@ -43,7 +42,7 @@ export default function GrammarQuest(){
   function choose(i:number){if(selected!==null||!topic)return;setSelected(i);if(i===topic.questions[order[index]].answer)setScore(s=>s+1)}
   function next(){if(index===roundSize-1){setTotal(s=>s+score);setDone(true)}else{setIndex(i=>i+1);setSelected(null)}}
   const q=topic&&!done?topic.questions[order[index]]:null;
-  return <main className="quest-page"><div className="quest-shell"><nav className="quest-nav"><Link href="/lab">← Mia&apos;s Lab</Link><span>Grammar Quest ✦</span></nav>
+  return <main className="quest-page"><div className="quest-shell"><nav className="quest-nav"><a href="/lab/">← Mia&apos;s Lab</a><span>Grammar Quest ✦</span></nav>
     {!topic?<><div className="quest-heading"><p>Pick your adventure</p><h1>Grammar Quest</h1><span>Choose a topic and unlock three levels!</span></div><div className="quest-topics">{topics.map(t=><button className="quest-topic" key={t.id} onClick={()=>begin(t)}><span className="quest-icon">{t.icon}</span><strong>{t.title}</strong><small>{t.subtitle}</small><b>Let&apos;s play →</b></button>)}</div></>:
     done?<section className="quest-panel quest-result"><div className="quest-celebrate">{score>=4?"🏆":"🌟"}</div><p>Level {level+1} · {levels[level]}</p><h1>{score} / {roundSize}</h1><span>{level===2?`Quest complete! You earned ${total} stars in all three levels.`:score>=4?"Amazing! The next level is unlocked.":"Keep practicing — get 4 stars to unlock the next level."}</span><div className="quest-actions">{level<2&&score>=4&&<button onClick={()=>begin(topic,level+1)}>Next level ✦</button>}<button onClick={()=>begin(topic,level)}>Try this level again</button><button className="secondary" onClick={()=>setTopic(null)}>Choose a topic</button></div></section>:
     <section className="quest-panel"><div className="quest-progress"><button onClick={()=>setTopic(null)}>← Topics</button><span>{topic.icon} {topic.title} · Level {level+1}</span><b>{index+1} / {roundSize}</b></div><div className="quest-levels">{levels.map((name,i)=><span className={i===level?"active":i<level?"cleared":""} key={name}>{i<level?"✓ ":i===level?"✦ ":"○ "}{name}</span>)}</div><div className="quest-meter"><span style={{width:`${(index+1)/roundSize*100}%`}} /></div><p className="quest-prompt-label">Choose the best answer</p><h1 className="quest-prompt">{q?.prompt}</h1><div className="quest-options">{q?.options.map((option,i)=><button key={option} disabled={selected!==null} className={selected===null?"":i===q.answer?"correct":i===selected?"incorrect":""} onClick={()=>choose(i)}>{option}</button>)}</div>{selected!==null&&q&&<div className="quest-feedback" role="status"><strong>{selected===q.answer?"Yes! That's right ✨ +1 star":"Good try — here's the trick 💡"}</strong><p>{q.why}</p><button onClick={next}>{index===roundSize-1?"See my score":"Next question"}</button></div>}</section>}
