@@ -14,6 +14,7 @@ const keyboardIsland = {
   art: "keyboard",
   href: "/lab/keyboard-island/",
 } as const;
+const grammarQuest = { title: "Grammar Quest", type: "Experiment", description: "Play through three levels of English grammar puzzles.", art: "grammar", href: "/lab/grammar-quest/" } as const;
 const featuredProjects = projects.filter(({ slug }) => !["star-garden", "snake-fruit", "mias-comics"].includes(slug));
 const categories = [
   { href: "/games", title: "Mia's Games", copy: "Games made by Mia + AI", image: "/cards/games.png", tone: "blue" },
@@ -76,7 +77,7 @@ export default function Home() {
           <span className="mia-sticker-decor sticker-good" aria-hidden="true" />
           <span className="mini-doodle featured-star" aria-hidden="true">✷</span><p className="section-kicker">fresh from Mia&apos;s desk</p><h2 id="featured-title">Featured Creations <span>✦</span></h2>
           <div className="project-grid">
-            {[keyboardIsland, ...featuredProjects].map((project, index) => (
+            {[grammarQuest, keyboardIsland, ...featuredProjects].map((project, index) => (
               <a className="project-card" href={project.href ?? "/comics"} key={project.title} aria-label={project.href ? `Open ${project.title}` : `Visit ${project.title}`}>
                 {index === 0 && <span className="good-sticker" aria-hidden="true">GOOD!</span>}
                 <div className={`project-art ${project.art}`} aria-hidden="true">
@@ -86,6 +87,7 @@ export default function Home() {
                   {project.art === "snake" && <><span className="snake">●●●●●</span><span className="fruit">🍎</span></>}
                   {project.art === "comic" && <><span className="comic-panel">MIA</span><span className="comic-panel">♡</span></>}
                   {project.art === "keyboard" && <><span className="keyboard-island">🌴</span><span className="keyboard-keys"><b>F</b><b>J</b><b>★</b></span></>}
+                  {project.art === "grammar" && <><span className="grammar-cover">ABC ✦</span></>}
                 </div>
                 <div className="project-body"><span className="project-type">{project.type}</span><h3>{project.title}</h3><p>{project.description}</p>{project.href ? <span className="project-action" aria-hidden="true"><ArrowRight /></span> : <span className="coming-soon">Coming soon</span>}</div>
               </a>
