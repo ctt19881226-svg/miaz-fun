@@ -87,7 +87,7 @@ export default function Home() {
                   {project.art === "snake" && <><span className="snake">●●●●●</span><span className="fruit">🍎</span></>}
                   {project.art === "comic" && <><span className="comic-panel">MIA</span><span className="comic-panel">♡</span></>}
                   {project.art === "keyboard" && <><span className="keyboard-island">🌴</span><span className="keyboard-keys"><b>F</b><b>J</b><b>★</b></span></>}
-                  {project.art === "grammar" && <div className="grammar-cover"><span className="grammar-cover-spark">✦</span><span className="grammar-cover-book">📖</span><span className="grammar-cover-title">Grammar<br/>Quest</span><span className="grammar-cover-badge">A+ ⭐</span><span className="grammar-cover-pencil">✏️</span></div>}
+                  {project.art === "grammar" && <Image src="/cards/grammar-quest.png" alt="" fill sizes="(max-width: 720px) 42vw, 300px" style={{objectFit:"cover"}} />}
                 </div>
                 <div className="project-body"><span className="project-type">{project.type}</span><h3>{project.title}</h3><p>{project.description}</p>{project.href ? <span className="project-action" aria-hidden="true"><ArrowRight /></span> : <span className="coming-soon">Coming soon</span>}</div>
               </a>

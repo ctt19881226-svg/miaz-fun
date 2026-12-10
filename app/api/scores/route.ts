@@ -1,6 +1,6 @@
 import { env } from "cloudflare:workers";
 
-const GAME_IDS = new Set(["star-garden", "snake-fruit", "neon-rush", "angry-penguins", "keyboard-island"]);
+const GAME_IDS = new Set(["star-garden", "snake-fruit", "neon-rush", "angry-penguins", "keyboard-island", "grammar-quest"]);
 
 function cleanNickname(value: unknown) {
   if (typeof value !== "string") return null;
