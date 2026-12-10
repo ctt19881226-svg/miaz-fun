@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight, FlaskConical } from "lucide-react";
 import { InnerFooter, InnerHeader } from "@/components/site-chrome";
+import "./grammar-quest/quest.css";
 
 export default function LabPage() {
   return (
@@ -15,6 +16,10 @@ export default function LabPage() {
           <span className="lab-keys"><b>F</b><b>J</b><b>★</b></span>
         </a>
         <div className="lab-game-copy"><span className="paper-label">New experiment</span><h2>Keyboard Island</h2><p>Explore a sunny island of keyboard games, collect stars, and climb the leaderboard with your buddy.</p><ul><li>Four playful island games</li><li>Stars for every adventure</li><li>A friendly local leaderboard</li></ul><a className="primary-button" href="/lab/keyboard-island/">Start adventure <ArrowRight aria-hidden="true" /></a></div>
+      </section>
+      <section className="grammar-lab-card" aria-label="Grammar Quest">
+        <div className="grammar-lab-art" aria-hidden="true"><span>ABC</span><strong>✦</strong><span>123</span></div>
+        <div><span className="paper-label">English practice</span><h2>Grammar Quest</h2><p>Choose a grammar topic, solve five quick puzzles, and learn from every answer.</p><a className="primary-button" href="/lab/grammar-quest/">Play Grammar Quest <ArrowRight aria-hidden="true" /></a></div>
       </section>
       <InnerFooter />
     </main>
